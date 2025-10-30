@@ -1206,6 +1206,14 @@ class FachowiecApp {
             const { jsPDF } = window.jsPDF;
             const doc = new jsPDF();
 
+            // Load font
+            const font = await fetch('assets/PoltawskiNowy-Regular.ttf').then(res => res.arrayBuffer());
+            const fontBase64 = this.arrayBufferToBase64(font);
+
+            doc.addFileToVFS('PoltawskiNowy-Regular.ttf', fontBase64);
+            doc.addFont('PoltawskiNowy-Regular.ttf', 'PoltawskiNowy-Regular', 'normal');
+            doc.setFont('PoltawskiNowy-Regular');
+
             // Header
             doc.setFontSize(20);
             doc.text(this.companySettings.name, 20, 20);
@@ -2418,6 +2426,16 @@ class FachowiecApp {
 
     formatDateForInput(date) {
         return date.toISOString().split('T')[0];
+    }
+
+    arrayBufferToBase64(buffer) {
+        let binary = '';
+        const bytes = new Uint8Array(buffer);
+        const len = bytes.byteLength;
+        for (let i = 0; i < len; i++) {
+            binary += String.fromCharCode(bytes[i]);
+        }
+        return window.btoa(binary);
     }
 }
 
